@@ -1,0 +1,33 @@
+#import libraries
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.svm import SVC
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import classification_report, accuracy_score, confusion_matrix
+
+#load dataset
+from google.colab import drive
+drive.mount("/content/drive",force_remount=True)
+df = pd.read_csv("/content/drive/MyDrive/water_potability.csv", header=0)
+df.shape
+
+# displaying the dataframes
+df.head()
+
+print("\nMissing Values:\n", df.isnull().sum())
+
+df.fillna(df.mean(), inplace=True)  # Handle missing values
+
+df.columns
+
+df.info()
+
+df.head()
+
